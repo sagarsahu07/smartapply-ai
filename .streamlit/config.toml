@@ -1,0 +1,25 @@
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+# Never show Python tracebacks (they can contain file paths or data) in the browser.
+# For local debugging only, temporarily change this to "full".
+showErrorDetails = "none"
+
+[server]
+# Only this computer may connect to the app (it has its own sign-in, but it is built for local use).
+# If you ever run it on another machine or in a container, add authentication first.
+address = "localhost"
+enableXsrfProtection = true
+enableCORS = true
+# Hard cap (MB) so huge uploads never reach memory. The app enforces 5 MB itself.
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false

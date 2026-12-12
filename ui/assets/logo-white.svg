@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="48" viewBox="0 0 232 48" role="img" aria-label="SmartApply AI">
+  <g transform="scale(0.75)">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <path d="M24 23v-3.5a4.5 4.5 0 0 1 4.5-4.5h7a4.5 4.5 0 0 1 4.5 4.5V23" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="11" y="23" width="42" height="28" rx="6.5" fill="#4F46E5"/>
+    <path d="M14 28.5l18 13 18-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 6l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" fill="#F59E0B"/>
+  </g>
+  <text x="58" y="32" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.5" fill="#fff">SmartApply <tspan fill="#C4B5FD">AI</tspan></text>
+</svg>
