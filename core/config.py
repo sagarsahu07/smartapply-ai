@@ -27,8 +27,8 @@ LOG_DIR = BASE_DIR / "logs"
 APP_NAME = "SmartApply AI"
 APP_TAGLINE = "Your AI-powered job application assistant."
 
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
-DEFAULT_REDIRECT_URI = "http://localhost:8501/"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_REDIRECT_URI = "https://smartapply-ai.streamlit.app/generate-and-send"
 EMAIL_PROVIDERS = ("auto", "gmail_oauth", "smtp")
 
 STALE_TEMP_SECONDS = 3600  # temporary upload files older than this are removed at startup
