@@ -33,6 +33,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import re
 import secrets
 import socket
@@ -74,9 +75,8 @@ UNREADABLE_MESSAGE = (
     "Open Settings and reconnect Gmail."
 )
 PUBLIC_BLOCK_MESSAGE = (
-    "Connecting Gmail is blocked for this web address. SmartApply has no user login yet, so on a public "
-    "address every visitor would share one Gmail connection. Use a localhost address, or add "
-    "authentication first (see docs/GMAIL_OAUTH_SETUP.md)."
+    "Connecting Gmail is blocked for this web address. Use a localhost address, or, if this is a public "
+    "https deployment you control, set ALLOW_PUBLIC_GMAIL=true (see docs/GMAIL_OAUTH_SETUP.md)."
 )
 _NETWORK_MESSAGES = {
     "timeout": "Google took too long to respond. Check your connection and try again.",
@@ -223,9 +223,11 @@ def connect_problem(redirect_uri: str | None = None) -> str:
         return ""
     if parsed.scheme != "https":
         return "GOOGLE_REDIRECT_URI must use https unless it points to localhost."
-    if not identity.multi_user_ready():
-        return PUBLIC_BLOCK_MESSAGE
-    return ""
+    # Public https address: the owner must opt in explicitly. Every account has its own encrypted token and is
+    # signed in per browser session, but the host must provide HTTPS and Google's Testing-mode limits still apply.
+    if identity.multi_user_ready() or os.getenv("ALLOW_PUBLIC_GMAIL", "").strip().lower() in ("1", "true", "yes"):
+        return ""
+    return PUBLIC_BLOCK_MESSAGE
 
 
 def _decode_id_token_email(id_token: str, client_id: str) -> str:
